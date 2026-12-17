@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motokijinde</title>
+<meta name="description" content="SE・LV51。PC-98 エミュレーター np2 の Apple シリコン Mac／iOS 向け改変版などを作っています。">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="motokijinde">
+<meta property="og:description" content="SE・LV51。PC-98 エミュレーター np2 の Apple シリコン Mac／iOS 向け改変版などを作っています。">
+<meta property="og:image" content="https://motokijinde.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #102030; --win: #000; --fg: #fff; --accent: #ffaa33; --dim: #8899aa; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+    font-family: "DotGothic16", monospace; font-size: 18px; line-height: 1.7;
+    display: flex; justify-content: center; padding: 32px 16px;
+  }
+  main { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
+  .win {
+    background: var(--win); border: 4px solid var(--fg); border-radius: 8px;
+    padding: 20px 24px; position: relative;
+  }
+  .win h2 {
+    position: absolute; top: -18px; left: 16px; margin: 0; padding: 0 8px;
+    background: var(--win); font-size: 18px; font-weight: normal;
+  }
+  .hero { display: flex; gap: 20px; align-items: center; }
+  .hero img { width: 112px; height: 112px; image-rendering: pixelated; border: 4px solid var(--fg); border-radius: 4px; }
+  .hero h1 { margin: 0; font-size: 28px; font-weight: normal; }
+  .hero p { margin: 0; color: var(--dim); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0 0; }
+  dt { color: var(--accent); }
+  dd { margin: 0; }
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { padding-left: 1.5em; position: relative; margin-bottom: 8px; }
+  li::before { content: "▶"; position: absolute; left: 0; color: var(--bg); }
+  li:hover::before, li:focus-within::before { color: var(--fg); animation: blink 0.8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  a { color: var(--fg); text-decoration: none; border-bottom: 2px dotted var(--dim); }
+  a:hover, a:focus { color: var(--accent); border-color: var(--accent); }
+  li small { display: block; color: var(--dim); font-size: 15px; line-height: 1.5; }
+  .lang { align-self: flex-end; background: none; border: 2px solid var(--fg); border-radius: 4px;
+    color: var(--fg); font: inherit; font-size: 15px; padding: 2px 12px; cursor: pointer; }
+  .lang:hover { color: var(--accent); border-color: var(--accent); }
+  [lang="en"] .ja, [lang="ja"] .en { display: none; }
+  footer { text-align: center; color: var(--dim); font-size: 14px; }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .hero img { width: 80px; height: 80px; }
+    .hero h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button class="lang" type="button" onclick="toggleLang()"><span class="ja">English</span><span class="en">日本語</span></button>
+
+  <section class="win hero">
+    <img src="icon.png" alt="">
+    <div>
+      <h1>motokijinde</h1>
+      <p class="ja">SE。PC-98 まわりのものを作っています。</p>
+      <p class="en">Systems engineer. I make PC-98 related things.</p>
+    </div>
+  </section>
+
+  <section class="win">
+    <h2 class="ja">ステータス</h2><h2 class="en">STATUS</h2>
+    <dl class="ja">
+      <dt>職業</dt><dd>SE</dd>
+      <dt>LV</dt><dd>51</dd>
+      <dt>HP</dt><dd>腰次第</dd>
+      <dt>MP</dt><dd>コーヒーで回復</dd>
+      <dt>装備</dt><dd>MacBook Air (M1)／iPad Air 2／iPhone 12 mini</dd>
+      <dt>所持金</dt><dd>0G</dd>
+      <dt>仲間</dt><dd>嫁（最強）・娘（遊び人・賢者に転職予定なし）</dd>
+      <dt>特技</dt><dd>再起動</dd>
+      <dt>弱点</dt><dd>「仕様変わったんだけど今日中にできる？」</dd>
+    </dl>
+    <dl class="en">
+      <dt>Class</dt><dd>SE</dd>
+      <dt>LV</dt><dd>51</dd>
+      <dt>HP</dt><dd>Depends on my back</dd>
+      <dt>MP</dt><dd>Restored by coffee</dd>
+      <dt>Gear</dt><dd>MacBook Air (M1) / iPad Air 2 / iPhone 12 mini</dd>
+      <dt>Gold</dt><dd>0G</dd>
+      <dt>Party</dt><dd>Wife (strongest), Daughter (Jester, won't become a Sage)</dd>
+      <dt>Skill</dt><dd>Reboot</dd>
+      <dt>Weakness</dt><dd>"Specs changed. Done by today?"</dd>
+    </dl>
+  </section>
+
+  <section class="win">
+    <h2 class="ja">ぼうけんのしょ</h2><h2 class="en">ADVENTURE LOG</h2>
+    <ul>
+      <li><a href="https://github.com/motokijinde/np2">np2</a>
+        <small class="ja">Neko Project II（PC-98 エミュレーター）の Apple シリコン Mac 向け改変版</small>
+        <small class="en">An unofficial Neko Project II (PC-98 emulator) port for Apple silicon Macs</small></li>
+      <li><a href="https://motokijinde.github.io/np2/np2sdl2/">np2sdl2</a>
+        <small class="ja">np2 の iPhone・iPad 版</small>
+        <small class="en">np2 for iPhone and iPad</small></li>
+      <li><a href="https://github.com/motokijinde/hdi_explorer">HDI Explorer</a>
+        <small class="ja">PC-98 のディスクイメージ（HDI・NHD・D88・HDM・FDI）を Mac で読み書きするアプリ</small>
+        <small class="en">A Mac app to read and write PC-98 disk images (HDI, NHD, D88, HDM, FDI)</small></li>
+      <li><a href="https://github.com/motokijinde/pc98-fontmaker">pc98-fontmaker</a>
+        <small class="ja">np2 用の PC-98 フォントを DotGothic16 から作るツール</small>
+        <small class="en">Builds a PC-98 font for np2 from DotGothic16</small></li>
+      <li><a href="https://github.com/motokijinde/md2docx">md2docx</a>
+        <small class="ja">Markdown を Word（docx）や PDF に変換するツール</small>
+        <small class="en">Markdown to Docx / PDF converter</small></li>
+    </ul>
+  </section>
+
+  <section class="win">
+    <h2 class="ja">リンク</h2><h2 class="en">LINKS</h2>
+    <ul>
+      <li><a href="https://x.com/motokijinde">X (@motokijinde)</a></li>
+      <li><a href="https://github.com/motokijinde">GitHub</a></li>
+    </ul>
+  </section>
+
+  <footer>© motokijinde</footer>
+</main>
+<script>
+  function setLang(l) { document.documentElement.lang = l; localStorage.setItem('lang', l); }
+  function toggleLang() { setLang(document.documentElement.lang === 'ja' ? 'en' : 'ja'); }
+  setLang(localStorage.getItem('lang') || (navigator.language.startsWith('ja') ? 'ja' : 'en'));
+</script>
+</body>
+</html>
